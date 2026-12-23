@@ -1,0 +1,124 @@
+{
+  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Cambia solo lo que está a la derecha de los dos puntos. Los textos aceptan <br /> para saltos de línea. Para ocultar un grupo agrega \"mostrar\": false dentro de él solo si la plantilla lo permite. La fecha de evento.inicio (AAAA-MM-DDTHH:MM) la usan la cuenta regresiva y el calendario. La canción está en musica.cancion (MP3). Las ilustraciones están en assets/img.",
+  "pagina": {
+    "titulo": "Bautizo de Emiliano · Conejitos"
+  },
+  "evento": {
+    "inicio": "2027-09-18T12:00"
+  },
+  "entrada": {
+    "aviso": "Un conejito te trae una noticia",
+    "nombre": "Emiliano",
+    "boton": "Toca al conejito",
+    "dibujo": "assets/img/cara-conejo.webp"
+  },
+  "portada": {
+    "antetitulo": "Dios me regala un nuevo comienzo",
+    "evento": "Mi Bautizo",
+    "nombre": "Emiliano Vega",
+    "foto": "assets/img/foto-pendiente.webp",
+    "fotoAlt": "Emiliano",
+    "flores": "assets/img/esquina.webp",
+    "conejo": "assets/img/conejo-ramo.webp"
+  },
+  "musica": {
+    "cancion": "assets/musica.mp3",
+    "tocar": "Escuchar melodía",
+    "pausar": "Pausar melodía"
+  },
+  "bienvenida": {
+    "dibujo": "assets/img/familia.webp",
+    "titulo": "Hay fiesta en la pradera",
+    "texto": "Las flores ya se abrieron y en casa todos andamos dando brinquitos de emoción. Emiliano recibirá el agua del bautismo y queremos vivir ese momento rodeados de las personas que más lo quieren. ¡Por eso pensamos en ti!"
+  },
+  "cuentaRegresiva": {
+    "fecha": "18 de septiembre de 2027",
+    "titulo": "Faltan unos saltitos",
+    "dias": "Días",
+    "horas": "Horas",
+    "minutos": "Minutos",
+    "segundos": "Segundos",
+    "separador": "assets/img/ramito.webp"
+  },
+  "calendario": {
+    "titulo": "Aparta el día",
+    "diasSemana": [
+      "D",
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S"
+    ],
+    "marca": "El conejito ya marcó la fecha"
+  },
+  "agradecimiento": {
+    "padresTitulo": "Mis papás",
+    "padresTexto": "Mi madriguera más calientita son sus brazos. Gracias por cuidarme y llevarme de la mano hacia Dios.",
+    "padresNombre": "Daniela Ríos y Andrés Vega",
+    "padrinosTitulo": "Mis padrinos",
+    "padrinosTexto": "Gracias por aceptar caminar a mi lado y ser guía en cada paso, por pequeño que sea.",
+    "padrinosNombre": "Laura Méndez y Óscar Vega"
+  },
+  "ubicaciones": {
+    "titulo": "Sigue el sendero",
+    "mariposa": "assets/img/mariposa.webp",
+    "lugares": [
+      {
+        "icono": "fa-church",
+        "titulo": "Ceremonia",
+        "hora": "12:00 del día",
+        "lugar": "Nombre de la iglesia",
+        "direccion": "Dirección del lugar",
+        "mapa": "#",
+        "boton": "Ver ubicación"
+      },
+      {
+        "icono": "fa-champagne-glasses",
+        "titulo": "Recepción",
+        "hora": "2:00 de la tarde",
+        "lugar": "Nombre del salón",
+        "direccion": "Dirección del lugar",
+        "mapa": "#",
+        "boton": "Ver ubicación"
+      }
+    ]
+  },
+  "mesaRegalos": {
+    "dibujo": "assets/img/canasta.webp",
+    "titulo": "Mesa de regalos",
+    "texto": "Tu cariño llena nuestra canasta. Si además deseas traer un detalle para Emiliano, lo recibiremos con mucha gratitud."
+  },
+  "codigoVestimenta": {
+    "dibujo": "assets/img/conejita-corona.webp",
+    "titulo": "Vestimenta",
+    "texto": "Formal y en tonos claros, como un día de primavera. El blanco lo reservamos para el festejado."
+  },
+  "boletos": {
+    "evento": "DEMO",
+    "titulo": "Tu pase",
+    "reservado": "Reservado para"
+  },
+  "confirmacion": {
+    "dibujo": "assets/img/sobre.webp",
+    "titulo": "¿Nos acompañas?",
+    "frase": "Queremos apartar tu lugar en la pradera. Avísanos con un mensajito si podrás venir.",
+    "boton": "Confirmar asistencia",
+    "whatsapp": "",
+    "mensajeWhatsapp": "¡Hola! Confirmo mi asistencia al bautizo de Emiliano. Mi nombre es: ",
+    "despedida": "¡Te esperamos!",
+    "conejo": "assets/img/conejo-salto.webp"
+  },
+  "footer": {
+    "texto": "Invitación diseñada por",
+    "marca": "Mirai Contenido Digital",
+    "frase": "El futuro conecta.",
+    "whatsapp": "https://wa.me/525582932796?text=%C2%A1Hola%2C%20Mirai!%20Vi%20una%20invitaci%C3%B3n%20del%20modelo%20Conejitos%20y%20me%20gustar%C3%ADa%20una%20as%C3%AD.",
+    "whatsappTexto": "Quiero una invitación así",
+    "instagram": "https://www.instagram.com/mirai.cdigital/",
+    "facebook": "https://www.facebook.com/profile.php?id=61568997140138",
+    "tiktok": "https://www.tiktok.com/@mirai_contenidodigital",
+    "anio": "© 2026"
+  }
+}

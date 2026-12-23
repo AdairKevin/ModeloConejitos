@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f6f9b">
+    <title>Conejitos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=League+Script&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pie-mirai.css">
+  </head>
+  <body>
+    <!-- Todos los textos, fotos y links se editan en contenido.json; aquí solo van variables -->
+    <template id="plantilla">
+    <!-- Entrada: al tocar al conejito se abren las cortinas y empieza la melodía -->
+    <div class="entrada" id="entrada">
+      <div class="cortina cortina-izq"></div>
+      <div class="cortina cortina-der"></div>
+      <button type="button" class="medallon" id="abrir">
+        <span class="medallon-aviso">{{entrada.aviso}}</span>
+        <img src="{{entrada.dibujo}}" width="800" height="620" alt="">
+        <span class="medallon-nombre">{{entrada.nombre}}</span>
+        <span class="boton">{{entrada.boton}}</span>
+      </button>
+    </div>
+
+    <div class="invitacion">
+      <header class="portada">
+        <img class="flores" src="{{portada.flores}}" width="600" height="640" alt="">
+        <img class="flores flores-der" src="{{portada.flores}}" width="600" height="640" alt="">
+        <p class="antetitulo">{{portada.antetitulo}}</p>
+        <h1>{{portada.evento}}</h1>
+        <p class="nombre">{{portada.nombre}}</p>
+        <div class="retrato">
+          <img class="foto" src="{{portada.foto}}" width="1200" height="1600" alt="{{portada.fotoAlt}}">
+          <img class="guardian" src="{{portada.conejo}}" width="800" height="1040" alt="">
+        </div>
+        {{#musica}}
+        <button type="button" class="boton boton-musica" id="musica" data-tocar="{{musica.tocar}}" data-pausar="{{musica.pausar}}"><i class="fa-solid fa-music" aria-hidden="true"></i> <span>{{musica.tocar}}</span></button>
+        <audio id="cancion" src="{{musica.cancion}}" loop preload="none"></audio>
+        {{/musica}}
+      </header>
+
+      <section class="bienvenida">
+        <img src="{{bienvenida.dibujo}}" width="1350" height="840" alt="Familia de conejitos entre las flores">
+        <div>
+          <h2>{{bienvenida.titulo}}</h2>
+          <p>{{bienvenida.texto}}</p>
+        </div>
+      </section>
+
+      <section class="contador">
+        <p class="fecha">{{cuentaRegresiva.fecha}}</p>
+        <h2>{{cuentaRegresiva.titulo}}</h2>
+        <div class="tiempos">
+          <div><span id="days">0</span>{{cuentaRegresiva.dias}}</div>
+          <div><span id="hours">0</span>{{cuentaRegresiva.horas}}</div>
+          <div><span id="minutes">0</span>{{cuentaRegresiva.minutos}}</div>
+          <div><span id="seconds">0</span>{{cuentaRegresiva.segundos}}</div>
+        </div>
+      </section>
+
+      <section class="calendario">
+        <h2>{{calendario.titulo}}</h2>
+        <p class="mes" id="mes"></p>
+        <div class="dias dias-semana">{{#calendario.diasSemana}}<span>{{.}}</span>{{/calendario.diasSemana}}</div>
+        <div class="dias" id="dias"></div>
+        <p>{{calendario.marca}}</p>
+      </section>
+
+      <img class="separador" src="{{cuentaRegresiva.separador}}" width="1040" height="340" alt="">
+
+      <section class="agradecimiento">
+        <article class="orejitas">
+          <h2>{{agradecimiento.padresTitulo}}</h2>
+          <p>{{agradecimiento.padresTexto}}</p>
+          <b>{{agradecimiento.padresNombre}}</b>
+        </article>
+        <article class="orejitas">
+          <h2>{{agradecimiento.padrinosTitulo}}</h2>
+          <p>{{agradecimiento.padrinosTexto}}</p>
+          <b>{{agradecimiento.padrinosNombre}}</b>
+        </article>
+      </section>
+
+      <section class="ubicaciones">
+        <img class="mariposa" src="{{ubicaciones.mariposa}}" width="320" height="260" alt="">
+        <h2>{{ubicaciones.titulo}}</h2>
+        <div class="sendero">
+          {{#ubicaciones.lugares}}
+          <article class="card-ubicacion">
+            <i class="fa-solid {{icono}}" aria-hidden="true"></i>
+            <h3>{{titulo}}</h3>
+            <p class="hora">{{hora}}</p>
+            <p><b>{{lugar}}</b><br>{{direccion}}</p>
+            <a href="{{mapa}}" class="boton" target="_blank" rel="noopener">{{boton}}</a>
+          </article>
+          {{/ubicaciones.lugares}}
+        </div>
+      </section>
+
+      <section class="detalles">
+        <article>
+          <img src="{{mesaRegalos.dibujo}}" width="800" height="660" alt="">
+          <h2>{{mesaRegalos.titulo}}</h2>
+          <p>{{mesaRegalos.texto}}</p>
+        </article>
+        <article>
+          <img src="{{codigoVestimenta.dibujo}}" width="800" height="1040" alt="">
+          <h2>{{codigoVestimenta.titulo}}</h2>
+          <p>{{codigoVestimenta.texto}}</p>
+        </article>
+      </section>
+
+      <!-- PASE (boletos digitales): solo aparece cuando el link trae ?id=CODIGO -->
+      {{#boletos}}
+      <div class="pase" data-boleto="{{boletos.evento}}" hidden>
+        <div class="pase-tarjeta">
+          <p class="pase-titulo">{{boletos.titulo}}</p>
+          <p class="pase-reservado">{{boletos.reservado}}</p>
+          <p class="pase-nombre" data-boleto-nombre></p>
+          <p class="pase-lugares" data-boleto-lugares></p>
+        </div>
+      </div>
+      {{/boletos}}
+
+      <section class="confirmar" data-confirma-whatsapp>
+        <img class="sobre" src="{{confirmacion.dibujo}}" width="800" height="600" alt="">
+        <h2>{{confirmacion.titulo}}</h2>
+        <p>{{confirmacion.frase}}</p>
+        <a class="boton confirmarBtn" href="{{#confirmacion.whatsapp}}https://wa.me/{{confirmacion.whatsapp}}?text={{confirmacion.mensajeWhatsapp}}{{/confirmacion.whatsapp}}{{^confirmacion.whatsapp}}#{{/confirmacion.whatsapp}}">{{confirmacion.boton}}</a>
+        <p class="despedida">{{confirmacion.despedida}}</p>
+        <div class="pradera"><img class="saltarin" src="{{confirmacion.conejo}}" width="800" height="520" alt=""></div>
+      </section>
+
+      <!-- Pie de Mirai: igual en todos los modelos, no se quita -->
+      {{#footer}}
+      <footer class="pie-mirai">
+        <svg class="pie-logo" viewBox="50 0 166 180" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 62.68,106 c -1.24,-5.17 6.22,-42.65 14.58,-36.64 c 2.72,2.72 16.16,8.98 13.97,13.57 c -8.82,16.32 -8.01,35.44 2.62,50.72 c 1.11,2.06 7.01,7.63 6.76,9.66 c -3.05,5.15 -7.54,10.67 -11.53,15.17 c -1.25,0.46 -2.36,0.18 -3.31,-0.84 c -14.8,-12.99 -23.01,-32.01 -23.09,-51.64 Z M 168.07,142.99 c 0.22,-0.62 0.5,-1.2 0.86,-1.76 c 15.33,-16.17 19.27,-38.33 8.52,-58.23 c -0.24,-0.8 -0.33,-1.61 -0.25,-2.44 c 1.55,-3.02 11.67,-9.46 14.94,-11.67 c 2.06,-0.78 3.59,-0.17 4.6,1.83 c 15.96,28.01 11,63.84 -12.5,86 c -1,0.98 -2.17,1.56 -3.52,1.75 c -2.92,-1.62 -11.31,-12.47 -12.65,-15.48 Z M 94.08,163 c 0.43,-1.03 0.99,-1.98 1.67,-2.85 c 2.49,-2.27 8.31,-12.88 11.57,-12.65 c 14.79,6.3 27.66,9.44 43.68,3.98 c 3.02,-0.5 9.89,-5.65 12.53,-3.43 c 3.34,3.94 6.55,7.98 9.65,12.12 c 1.27,1.75 2.17,3.09 0.33,4.88 c -8.95,7.32 -27.46,12.29 -39.03,11.7 c -9.93,0.9 -35.18,-5.02 -40.4,-13.75 Z" /><path fill="#a5cd39" fill-rule="evenodd" d="M 96.96,62 c 1.08,-45.55 69.3,-49.34 74.6,-2.38 c 1.78,22.01 -19.68,32.99 -29.75,49.71 c -2.48,3.8 -4.95,7.57 -7.44,11.31 c -0.42,-0.02 -0.75,-0.19 -1,-0.53 c -7.88,-13.42 -17.26,-24.72 -28.05,-35.86 c -5.47,-6.42 -8.25,-13.83 -8.36,-22.25 Z" /></svg>
+        <p>{{footer.texto}} {{footer.marca}}</p>
+        <p class="pie-frase">{{footer.frase}}</p>
+        <a class="pie-whatsapp" href="{{footer.whatsapp}}" target="_blank" rel="noopener">{{footer.whatsappTexto}}</a>
+        <nav aria-label="Redes de Mirai">
+          <a href="{{footer.instagram}}" target="_blank" rel="noopener">Instagram</a>
+          <a href="{{footer.facebook}}" target="_blank" rel="noopener">Facebook</a>
+          <a href="{{footer.tiktok}}" target="_blank" rel="noopener">TikTok</a>
+        </nav>
+        <small>{{footer.anio}}</small>
+      </footer>
+      {{/footer}}
+    </div>
+
+      <script src="script.js"></script>
+      {{#boletos}}<script src="boletos.js"></script>{{/boletos}}
+    </template>
+
+    <script src="motor.js"></script>
+  </body>
+</html>
