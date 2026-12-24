@@ -120,6 +120,30 @@
     "titulo": "Vestimenta",
     "texto": "Formal y en tonos claros, como un día de primavera. El blanco lo reservamos para el festejado."
   },
+  "huerta": {
+    "titulo": "La huerta de los deseos",
+    "texto": "Los conejitos sembraron un deseo para Emiliano en cada zanahoria.",
+    "instruccion": "Toca una zanahoria para sacarla",
+    "aria": "Sacar la zanahoria",
+    "deseos": [
+      {
+        "texto": "Fe, para que nunca camine solo."
+      },
+      {
+        "texto": "Salud, para correr por todo el jardín."
+      },
+      {
+        "texto": "Alegría, de la que se contagia."
+      },
+      {
+        "texto": "Ternura, para repartir a manos llenas."
+      },
+      {
+        "texto": "Amor, como el de esta familia."
+      }
+    ],
+    "final": "¡Cosecha completa! Gracias por llenar su vida de buenos deseos."
+  },
   "galeria": {
     "titulo": "Momentos de Emiliano",
     "fotos": [

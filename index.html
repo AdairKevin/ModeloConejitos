@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Italiana&family=League+Script&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tematica.css">
     <link rel="stylesheet" href="pie-mirai.css">
   </head>
   <body>
@@ -125,6 +126,27 @@
         </article>
       </section>
 
+      <!-- HUERTA DE LOS DESEOS: exclusiva de este modelo. Cada zanahoria guarda un deseo -->
+      {{#huerta}}
+      <section class="t-huerta">
+        <h2>{{huerta.titulo}}</h2>
+        <p>{{huerta.texto}}</p>
+        <div class="t-surco" id="tHuerta">
+          {{#huerta.deseos}}
+          <button class="t-tocar" type="button" data-texto="{{texto}}" aria-label="{{huerta.aria}} {{@indice}}">
+            <svg viewBox="0 0 60 130" aria-hidden="true">
+              <g class="t-hojas" fill="none" stroke="#7f9a68" stroke-width="6" stroke-linecap="round"><path d="M30 46C28 30 18 20 12 12M30 46c0-18 0-28 0-40M30 46c2-16 12-26 18-34" /></g>
+              <path d="M14 48c6-8 26-8 32 0 4 20-6 58-16 76C20 106 10 68 14 48z" fill="#e8935c" />
+              <path d="M17 66h12M34 82h9M21 96h8" stroke="#c97442" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </button>
+          {{/huerta.deseos}}
+          <span class="t-tierra" aria-hidden="true"></span>
+        </div>
+        <p class="t-voz" id="tDeseo" aria-live="polite">{{huerta.instruccion}}</p>
+      </section>
+      {{/huerta}}
+
 <!-- GALERÍA: fotos en marcos redondeados -->
       {{#galeria}}
       <section class="galeria">
@@ -184,6 +206,7 @@
     </div>
 
       <script src="script.js"></script>
+      <script src="tematica.js"></script>
       {{#boletos}}<script src="boletos.js"></script>{{/boletos}}
     </template>
 

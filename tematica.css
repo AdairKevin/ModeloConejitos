@@ -1,0 +1,103 @@
+/* =====================================================================
+   SECCIONES TEMÁTICAS Y ANIMACIONES (2026-12-24)
+   Secciones exclusivas de este modelo. Los textos están en contenido.json.
+   ===================================================================== */
+:root {
+  --t-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.t-tocar {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.16s var(--t-ease);
+}
+.t-tocar:active {
+  scale: 0.95;
+}
+.t-tocar:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.t-tocar svg {
+  display: block;
+  overflow: visible;
+}
+/* renglón donde aparece la respuesta: aparta su lugar para que nada brinque */
+.t-voz {
+  display: grid;
+  place-content: center;
+  min-height: 4.8em;
+  margin: 14px auto 0;
+  max-width: 21em;
+  text-align: center;
+  text-wrap: balance;
+}
+.t-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* adornos que flotan en la portada */
+/* Los adornos van detrás del texto y de las fotos */
+:has(> .t-ambiente) { isolation: isolate; }
+.t-ambiente {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.t-ambiente span {
+  position: absolute;
+  top: -30px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  opacity: 0;
+  animation: t-cae var(--d) linear var(--r) infinite;
+}
+.t-ambiente.sube span {
+  top: auto;
+  bottom: -20px;
+  animation-name: t-sube;
+}
+.t-ambiente.fuera span {
+  animation-play-state: paused;
+}
+@keyframes t-cae {
+  8%, 80% { opacity: var(--o, 0.8); }
+  100% { opacity: 0; transform: translate(var(--v), 105vh) rotate(var(--g)); }
+}
+@keyframes t-sube {
+  12%, 60% { opacity: var(--o, 0.8); }
+  100% { opacity: 0; transform: translate(var(--v), -80vh); }
+}
+
+.t-surco { position: relative; display: flex; justify-content: center; gap: 4px; max-width: 340px; height: 178px; margin: 1.2rem auto 0; padding-top: 74px; overflow: hidden; }
+.t-surco button { position: relative; flex: 1; height: 130px; min-width: 0; }
+.t-surco svg { width: 100%; height: 130px; transition: translate 0.7s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.t-hojas { transform-box: fill-box; transform-origin: 50% 100%; animation: t-mece 3s ease-in-out infinite; }
+.t-surco button:nth-child(even) .t-hojas { animation-delay: -1.4s; }
+@keyframes t-mece { 50% { transform: rotate(7deg); } }
+.t-surco button.abierto svg { translate: 0 -62px; }
+.t-tierra { position: absolute; inset: auto 0 0; height: 58px; border-radius: 50% 50% 0 0 / 22px 22px 0 0; background: radial-gradient(circle at 20% 60%, #59402f 3px, transparent 4px), radial-gradient(circle at 70% 40%, #59402f 3px, transparent 4px), #7a5a44; pointer-events: none; }
+.t-huerta .t-voz { font-weight: 700; color: var(--noche); }
+.t-surco.completo svg { animation: t-brinco 0.6s ease-in-out 2; }
+.t-surco.completo button:nth-child(even) svg { animation-delay: 0.15s; }
+@keyframes t-brinco { 50% { transform: translateY(-10px); } }
+.t-ambiente span { border-radius: 80% 10% 80% 30%; background: #f0c4b6; }
+.t-ambiente span:nth-child(3n) { background: #c9d8ec; }
+
+/* Movimiento reducido: todo queda en su lugar, sin desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+  [class^="t-"], [class^="t-"] *, [class*=" t-"], [class*=" t-"] * {
+    animation: none !important;
+    transition: opacity 0.3s ease !important;
+  }
+}
