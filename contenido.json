@@ -71,7 +71,7 @@
         "hora": "12:00 del día",
         "lugar": "Nombre de la iglesia",
         "direccion": "Dirección del lugar",
-        "mapa": "#",
+        "mapa": "https://maps.google.com/?q=Parroquia+del+Carmen",
         "boton": "Ver ubicación"
       },
       {
@@ -80,7 +80,7 @@
         "hora": "2:00 de la tarde",
         "lugar": "Nombre del salón",
         "direccion": "Dirección del lugar",
-        "mapa": "#",
+        "mapa": "https://maps.google.com/?q=Jardin+de+eventos",
         "boton": "Ver ubicación"
       }
     ]
@@ -182,7 +182,7 @@
     "titulo": "¿Nos acompañas?",
     "frase": "Queremos apartar tu lugar en la pradera. Avísanos con un mensajito si podrás venir.",
     "boton": "Confirmar asistencia",
-    "whatsapp": "",
+    "whatsapp": "525500000000",
     "mensajeWhatsapp": "¡Hola! Confirmo mi asistencia al bautizo de Emiliano. Mi nombre es: ",
     "despedida": "¡Te esperamos!",
     "conejo": "assets/img/conejo-salto.webp"
