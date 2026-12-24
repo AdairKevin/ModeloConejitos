@@ -352,6 +352,75 @@ section { padding: 3rem 1.5rem; }
 .detalles { display: grid; gap: 3rem; }
 .detalles img { width: auto; height: 190px; }
 
+/* ---------- Cronograma: brinquitos del día ---------- */
+.cronograma { background: var(--cielo); }
+.brincos {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 320px;
+  margin: 1.4rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+.brincos li {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1rem;
+  border-radius: 2rem;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(51, 73, 107, 0.12);
+  text-align: left;
+}
+.brincos li:nth-child(even) { translate: 14px 0; }
+.brinco-hora {
+  display: grid;
+  place-items: center;
+  height: 2.6rem;
+  border-radius: 1.3rem;
+  background: #f0c4b6;
+  color: var(--noche);
+  font-weight: 700;
+}
+
+/* ---------- Galería ---------- */
+.galeria-fotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+.galeria-fotos figure {
+  margin: 0;
+  padding: 0.45rem;
+  border-radius: 1.6rem;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(51, 73, 107, 0.14);
+}
+.galeria-fotos figure:nth-child(even) { margin-top: 1.4rem; }
+.galeria-fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 1.2rem;
+}
+
+/* ---------- Instagram ---------- */
+.insta { background: var(--cielo); }
+.insta-tag {
+  display: inline-block;
+  max-width: 100%;
+  margin: 1rem auto 1.3rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 2rem;
+  background: #fff;
+  color: var(--azul);
+  font: 400 1.6rem/1.2 var(--titulo);
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Cierre ---------- */
 .confirmar { padding: 1rem 0 0; }
 .confirmar > p { padding: 0 1.8rem; }
@@ -481,3 +550,27 @@ section { padding: 3rem 1.5rem; }
   .boton:hover { background: var(--noche); }
 }
 .boton:active { transform: scale(0.97); }
+
+/* El pase y lo oculto no aparecen aunque su clase tenga display */
+[hidden] {
+  display: none !important;
+}
+
+/* Aparición al bajar */
+.revela {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.revela.visto {
+  opacity: 1;
+  transform: none;
+}
+
+/* El hashtag va en su propia línea, centrado sobre el botón */
+.insta-tag {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}

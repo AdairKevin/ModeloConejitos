@@ -49,3 +49,20 @@
       i + 1 === fecha.getDate() ? '<span class="gran-dia">' + (i + 1) + "</span>" : "<span>" + (i + 1) + "</span>"
     ).join("");
 })();
+
+// Aparición suave de cada sección al bajar (solo opacidad y un desplazamiento corto)
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const secciones = document.querySelectorAll(".invitacion > section:not(.portada)");
+  const vigia = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visto");
+        vigia.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  secciones.forEach((s) => {
+    s.classList.add("revela");
+    vigia.observe(s);
+  });
+}

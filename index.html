@@ -102,6 +102,16 @@
         </div>
       </section>
 
+      <!-- CRONOGRAMA: brinquitos del día -->
+      {{#cronograma}}
+      <section class="cronograma">
+        <h2>{{cronograma.titulo}}</h2>
+        <ol class="brincos">
+          {{#cronograma.momentos}}<li><span class="brinco-hora">{{hora}}</span><span>{{momento}}</span></li>{{/cronograma.momentos}}
+        </ol>
+      </section>
+      {{/cronograma}}
+
       <section class="detalles">
         <article>
           <img src="{{mesaRegalos.dibujo}}" width="800" height="660" alt="">
@@ -114,6 +124,26 @@
           <p>{{codigoVestimenta.texto}}</p>
         </article>
       </section>
+
+<!-- GALERÍA: fotos en marcos redondeados -->
+      {{#galeria}}
+      <section class="galeria">
+        <h2>{{galeria.titulo}}</h2>
+        <div class="galeria-fotos">
+          {{#galeria.fotos}}<figure><img src="{{foto}}" alt="{{alt}}" width="640" height="800" loading="lazy"></figure>{{/galeria.fotos}}
+        </div>
+      </section>
+      {{/galeria}}
+
+      <!-- INSTAGRAM -->
+      {{#instagram}}
+      <section class="insta">
+        <h2>{{instagram.titulo}}</h2>
+        <p>{{instagram.texto}}</p>
+        <p class="insta-tag">{{instagram.hashtag}}</p>
+        <a class="boton" href="{{instagram.link}}" target="_blank" rel="noopener">{{instagram.boton}}</a>
+      </section>
+      {{/instagram}}
 
       <!-- PASE (boletos digitales): solo aparece cuando el link trae ?id=CODIGO -->
       {{#boletos}}

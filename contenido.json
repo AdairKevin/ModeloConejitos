@@ -85,6 +85,31 @@
       }
     ]
   },
+  "cronograma": {
+    "titulo": "Brinquitos del día",
+    "momentos": [
+      {
+        "hora": "12:00",
+        "momento": "Ceremonia de bautizo"
+      },
+      {
+        "hora": "2:00",
+        "momento": "Bienvenida en el salón"
+      },
+      {
+        "hora": "3:00",
+        "momento": "Comida"
+      },
+      {
+        "hora": "4:30",
+        "momento": "Pastel y fotos"
+      },
+      {
+        "hora": "5:30",
+        "momento": "Juegos en la pradera"
+      }
+    ]
+  },
   "mesaRegalos": {
     "dibujo": "assets/img/canasta.webp",
     "titulo": "Mesa de regalos",
@@ -94,6 +119,34 @@
     "dibujo": "assets/img/conejita-corona.webp",
     "titulo": "Vestimenta",
     "texto": "Formal y en tonos claros, como un día de primavera. El blanco lo reservamos para el festejado."
+  },
+  "galeria": {
+    "titulo": "Momentos de Emiliano",
+    "fotos": [
+      {
+        "foto": "assets/img/foto1.webp",
+        "alt": "Bebé recibiendo el agua del bautismo"
+      },
+      {
+        "foto": "assets/img/foto2.webp",
+        "alt": "Manos que sostienen el piecito de un bebé"
+      },
+      {
+        "foto": "assets/img/foto3.webp",
+        "alt": "Bebé sonriente con traje blanco"
+      },
+      {
+        "foto": "assets/img/foto4.webp",
+        "alt": "Bebé en la pila bautismal"
+      }
+    ]
+  },
+  "instagram": {
+    "titulo": "Comparte tus fotos",
+    "texto": "Sube tus fotos del bautizo con este hashtag para que no se pierda ningún brinquito.",
+    "hashtag": "#ElBautizoDeEmiliano",
+    "link": "https://www.instagram.com/",
+    "boton": "Abrir Instagram"
   },
   "boletos": {
     "evento": "DEMO",
