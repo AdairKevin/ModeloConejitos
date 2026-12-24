@@ -469,3 +469,15 @@ section { padding: 3rem 1.5rem; }
   --pie-titulo: "League Script", cursive;
   --pie-acento: #fff;
 }
+
+/* Pulido al tocar (2026-12-23): respuesta inmediata en celular, el hover solo con mouse */
+.boton, .medallon, button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.boton { transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease; }
+.boton:hover { background: var(--azul); }
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover { background: var(--noche); }
+}
+.boton:active { transform: scale(0.97); }
